@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edukasi Maag Akut - MaagAkutEdu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <style>
+      /* =============================
+         BASE & TYPOGRAPHY
+      ==============================*/
+      :root {
+        --primary: #1d8cf8;
+        --primary-soft: #e3f2ff;
+        --accent: #00b894;
+        --mint: #b9f6ca;
+        --bg-body: #f4f7fb;
+        --bg-card: #ffffff;
+        --bg-hero: radial-gradient(circle at top left, #e9f5ff 0, #f4f7fb 45%);
+        --text-main: #1f2933;
+        --text-muted: #6b7480;
+        --danger-soft: #fdecef;
+        --warning-soft: #fff4e0;
+        --success-soft: #e9f9f3;
+        --border-soft: #e2e8f0;
+      }
+
+      body.dark-mode {
+        --bg-body: #020617;
+        --bg-card: #020617;
+        --bg-hero: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+        --text-main: #e5e7eb;
+        --text-muted: #9ca3af;
+        --border-soft: #1f2937;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        letter-spacing: 0.01em;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      /* =============================
+         NAVBAR
+      ==============================*/
+      .navbar {
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar-brand span {
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #4b5563;
+      }
+
+      body.dark-mode .navbar-nav .nav-link {
+        color: #e5e7eb;
+      }
+
+      .navbar-nav .nav-link:hover,
+      .navbar-nav .nav-link.active {
+        color: var(--primary);
+      }
+
+      body.dark-mode .navbar {
+        background-color: #020617 !important;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      /* =============================
+         HERO SECTION
+      ==============================*/
+      .hero-section {
+        background: var(--bg-hero);
+        padding: 4.5rem 0 3.5rem;
+      }
+
+      .hero-badge {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--primary);
+        background-color: #e8f2ff;
+        border-radius: 999px;
+        padding: 0.35rem 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .hero-highlight {
+        color: var(--primary);
+      }
+
+      .hero-subtitle {
+        font-size: 0.98rem;
+        color: var(--text-muted);
+      }
+
+      .hero-illustration-wrapper {
+        position: relative;
+        border-radius: 1.4rem;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+      }
+
+      .hero-illustration {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.02);
+      }
+
+      .hero-tag-overlay {
+        position: absolute;
+        left: 1.2rem;
+        bottom: 1.2rem;
+        right: 1.2rem;
+        background: rgba(15, 23, 42, 0.88);
+        color: #e5e7eb;
+        padding: 0.8rem 1rem;
+        border-radius: 0.9rem;
+        font-size: 0.82rem;
+      }
+
+      .hero-tag-overlay i {
+        color: #f97373;
+      }
+
+      .pill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: linear-gradient(
+          135deg,
+          rgba(185, 246, 202, 0.7),
+          rgba(227, 242, 255, 0.7)
+        );
+        font-size: 0.78rem;
+        color: #1f3b57;
+      }
+
+      .pill-tag i {
+        font-size: 0.85rem;
+      }
+
+      /* =============================
+         SECTIONS & CARDS
+      ==============================*/
+      .section-title {
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        font-size: 1.6rem;
+      }
+
+      .section-subtitle {
+        color: var(--text-muted);
+        margin-bottom: 1.8rem;
+        font-size: 0.95rem;
+      }
+
+      .card-soft {
+        border-radius: 1rem;
+        border: 1px solid var(--border-soft);
+        background-color: var(--bg-card);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .card-soft:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
+        border-color: #d0e2ff;
+      }
+
+      .badge-soft {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 500;
+        font-size: 0.75rem;
+        border-radius: 999px;
+        padding: 0.28rem 0.7rem;
+      }
+
+      .info-image {
+        border-radius: 0.9rem;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+
+      .info-image-wrapper {
+        position: relative;
+        border-radius: 0.9rem;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      }
+
+      .info-image-tag {
+        position: absolute;
+        left: 0.9rem;
+        top: 0.9rem;
+        background: rgba(15, 23, 42, 0.85);
+        color: #f9fafb;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+      }
+
+      /* =============================
+         RESULT BOXES (STATUS)
+      ==============================*/
+      .result-box {
+        border-radius: 0.8rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .result-safe {
+        background-color: var(--success-soft);
+        border: 1px solid #4ade80;
+        color: #166534;
+      }
+
+      .result-caution {
+        background-color: var(--warning-soft);
+        border: 1px solid #fdba74;
+        color: #92400e;
+      }
+
+      .result-danger {
+        background-color: var(--danger-soft);
+        border: 1px solid #fb7185;
+        color: #7f1d1d;
+      }
+
+      .disclaimer-text {
+        font-size: 0.78rem;
+        color: #8b95a1;
+      }
+
+      body.dark-mode .disclaimer-text {
+        color: #9ca3af;
+      }
+
+      /* =============================
+         ARTIKEL
+      ==============================*/
+      .article-thumb {
+        width: 100%;
+        border-radius: 0.9rem;
+        object-fit: cover;
+        height: 150px;
+        margin-bottom: 0.75rem;
+      }
+
+      .article-card-title {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .bookmark-btn {
+        border-radius: 999px;
+        border: none;
+        background-color: #f1f5f9;
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .bookmark-btn.active {
+        background-color: #fee2e2;
+        color: #dc2626;
+      }
+
+      .share-wa-btn {
+        border-radius: 999px;
+      }
+
+      /* =============================
+         BUTTONS
+      ==============================*/
+      .btn-primary {
+        background: linear-gradient(135deg, #1d8cf8, #4f46e5);
+        border: none;
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding-inline: 1.4rem;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #1666c7, #4338ca);
+        box-shadow: 0 12px 26px rgba(37, 99, 235, 0.38);
+      }
+
+      .btn-outline-secondary {
+        border-radius: 999px;
+        font-size: 0.88rem;
+      }
+
+      .btn-outline-primary {
+        border-radius: 0.9rem;
+        font-size: 0.9rem;
+      }
+
+      .btn-sm {
+        border-radius: 999px;
+      }
+
+      .btn-pdf {
+        border-radius: 999px;
+        background-color: #0f766e;
+        border: none;
+        color: #ecfeff;
+        font-size: 0.85rem;
+      }
+
+      .btn-pdf:hover {
+        background-color: #115e59;
+        color: #ffffff;
+      }
+
+      /* =============================
+         DARK MODE TOGGLE
+      ==============================*/
+      .theme-toggle-btn {
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        background-color: #f9fafb;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-left: 0.75rem;
+      }
+
+      body.dark-mode .theme-toggle-btn {
+        background-color: #0b1220;
+        border-color: #1f2937;
+        color: #fbbf24;
+      }
+
+      /* =============================
+         ANIMASI EDUKASI
+      ==============================*/
+      .edu-animation-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pulse-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #f97373, #b91c1c);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fee2e2;
+        animation: pulse 1.6s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
+        }
+        70% {
+          transform: scale(1.06);
+          box-shadow: 0 0 0 14px rgba(248, 113, 113, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(248, 113, 113, 0);
+        }
+      }
+
+      /* =============================
+         LEGAL & FOOTER
+      ==============================*/
+      footer {
+        background-color: #020617;
+        color: #e5e7eb;
+        padding: 2.5rem 0 1.5rem;
+        margin-top: 3rem;
+        border-top: 1px solid #111827;
+      }
+
+      footer a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 0.86rem;
+      }
+
+      footer a:hover {
+        color: #ffffff;
+      }
+
+      footer h5,
+      footer h6 {
+        font-size: 0.98rem;
+        font-weight: 600;
+      }
+
+      /* =============================
+         RESPONSIVE
+      ==============================*/
+      @media (max-width: 576px) {
+        .hero-title {
+          font-size: 1.9rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#hero">
+          <i class="bi bi-heart-pulse-fill text-danger me-2"></i>
+          <span>MaagAkut<span class="text-primary">Edu</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#info-maag">Info Maag Akut</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#cek-gejala">Cek Gejala</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#risiko-maag">Risiko</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#artikel">Artikel</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#referensi">Referensi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#legal">Legal</a>
+            </li>
+          </ul>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="themeToggleBtn"
+            aria-label="Toggle theme"
+          >
+            <i class="bi bi-moon-stars"></i>
+          </button>
+
+          <a
+            href="#cek-gejala"
+            class="btn btn-primary ms-lg-3 mt-2 mt-lg-0"
+          >
+            Cek Gejala
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================
+         HERO / BERANDA
+    ========================== -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="mb-3">
+              <span class="hero-badge">
+                EDUKASI MAAG AKUT • FOKUS PELAJAR & MAHASISWA
+              </span>
+            </div>
+            <h1 class="hero-title mb-3">
+              Bantu Kenali & Atasi
+              <span class="hero-highlight">Maag Akut</span>
+              dengan Panduan yang Terarah
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Platform edukasi untuk membantu pelajar dan mahasiswa memahami
+              <strong>maag akut</strong>, mengenali gejala darurat, dan memilih
+              langkah awal yang lebih aman. Materi disusun sebagai bahan
+              edukasi berbasis evidence, bukan pengganti layanan medis langsung.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="pill-tag">
+                <i class="bi bi-check-circle"></i> Fokus 1 penyakit: Maag Akut
+              </span>
+              <span class="pill-tag">
+                <i class="bi bi-clipboard2-pulse"></i> Self-Assessment gejala
+              </span>
+              <span class="pill-tag">
+                <i class="bi bi-shield-check"></i> Swamedikasi aman & terbatas
+              </span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <a href="#cek-gejala" class="btn btn-primary">
+                <i class="bi bi-activity me-2"></i>
+                Cek Gejala Maag Akut
+              </a>
+              <a href="#info-maag" class="btn btn-outline-secondary">
+                Pelajari Dasar Maag Akut
+              </a>
+            </div>
+
+            <!-- Unduh PDF Panduan Maag Akut -->
+            <a
+              href="docs/panduan-maag-akut.pdf"
+              class="btn btn-pdf mt-2"
+              download
+            >
+              <i class="bi bi-file-earmark-pdf me-2"></i>
+              Unduh PDF Panduan Maag Akut
+            </a>
+
+            <p class="disclaimer-text mt-2">
+              *Panduan swamedikasi hanya untuk keluhan ringan–sedang, penggunaan
+              obat OTC maksimal 2–3 hari, dan tidak menggantikan konsultasi
+              dokter.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- Ilustrasi Hero (UPDATED) -->
+            <div class="hero-illustration-wrapper">
+              <img
+                src="https://identitasunhas.com/wp-content/uploads/2024/08/Maag-750x375.png"
+                alt="Ilustrasi maag akut"
+                class="hero-illustration"
+              />
+              <div class="hero-tag-overlay">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                  <strong>Serangan maag mendadak?</strong>
+                </div>
+                <p class="mb-0">
+                  Kenali perbedaan gejala yang masih bisa dipantau sendiri dan
+                  tanda bahaya yang perlu segera dibawa ke IGD.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         INFO MAAG AKUT (Gambaran Klinis)
+    ========================== -->
+    <section id="info-maag" class="py-5">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Apa itu Maag Akut?</h2>
+          <p class="section-subtitle">
+            Gambaran klinis singkat, pemicu, dan gejala maag akut yang sering
+            muncul pada pelajar & mahasiswa.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Definisi & Gambaran</span>
+                <h5 class="card-title mb-2">Maag Akut (Gastritis Akut)</h5>
+                <p class="mb-2">
+                  Maag akut adalah peradangan mendadak pada lapisan lambung
+                  yang biasanya menimbulkan:
+                </p>
+                <ul class="mb-2">
+                  <li>Nyeri atau perih di ulu hati</li>
+                  <li>Rasa penuh atau kembung di perut bagian atas</li>
+                  <li>Mual, kadang disertai muntah</li>
+                </ul>
+                <p class="mb-0">
+                  Berbeda dari maag kronis yang berlangsung lama, maag akut
+                  umumnya muncul terkait pemicu spesifik seperti pola makan,
+                  stres, atau obat tertentu.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- Gambar ilustrasi klinis/pola hidup -->
+            <div class="info-image-wrapper h-100">
+              <img
+                src="https://images.pexels.com/photos/4021779/pexels-photo-4021779.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Ilustrasi mahasiswa belajar dan stres"
+                class="info-image"
+              />
+              <div class="info-image-tag">
+                Pemicu khas: telat makan, stres ujian, kopi sachet
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <div class="col-lg-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Pemicu pada Pelajar</span>
+                <h5 class="card-title mb-2">Faktor yang Sering Ditemukan</h5>
+                <ul class="mb-2">
+                  <li>Telat makan karena jadwal kuliah atau organisasi</li>
+                  <li>Stres menjelang ujian atau tugas besar</li>
+                  <li>Konsumsi kopi sachet, minuman bersoda, makanan pedas</li>
+                  <li>Begadang dan pola tidur tidak teratur</li>
+                  <li>Penggunaan obat tertentu (mis. NSAID) tanpa pengawasan</li>
+                </ul>
+                <p class="mb-0">
+                  Mengatur pola makan dan mengurangi pemicu dapat menurunkan
+                  risiko serangan maag akut.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Ringkasan Gejala</span>
+                <h5 class="card-title mb-2">Ringan–Sedang vs Tanda Bahaya</h5>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <div class="result-box result-caution h-100">
+                      <strong>Ringan–Sedang:</strong>
+                      <ul class="mb-0 ps-3">
+                        <li>Nyeri ulu hati</li>
+                        <li>Kembung & cepat kenyang</li>
+                        <li>Mual, kadang muntah</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="result-box result-danger h-100">
+                      <strong>Tanda Bahaya:</strong>
+                      <ul class="mb-0 ps-3">
+                        <li>Muntah darah</li>
+                        <li>Bab hitam pekat seperti aspal</li>
+                        <li>Nyeri perut sangat berat</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <p class="disclaimer-text mt-2 mb-0">
+                  Munculnya tanda bahaya adalah indikasi untuk segera ke IGD
+                  atau fasilitas kesehatan terdekat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CEK GEJALA MAAG AKUT
+    ========================== -->
+    <section id="cek-gejala" class="py-5 bg-white">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Cek Gejala Maag Akut</h2>
+          <p class="section-subtitle">
+            Tool sederhana untuk membantu menilai tingkat keparahan keluhan
+            lambung. <strong>Bersifat edukatif, bukan alat diagnosis.</strong>
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Checklist Gejala -->
+          <div class="col-lg-7">
+            <div class="card card-soft">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  Checklist Gejala dalam 24 Jam Terakhir
+                </h5>
+
+                <form id="formCekGejala">
+                  <p class="fw-semibold mb-2">A. Gejala Ringan–Sedang</p>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-ringan"
+                      type="checkbox"
+                      value="nyeri-ulu-hati"
+                      id="gejala1"
+                    />
+                    <label class="form-check-label" for="gejala1">
+                      Nyeri atau perih di ulu hati (atas perut)
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-ringan"
+                      type="checkbox"
+                      value="kembung"
+                      id="gejala2"
+                    />
+                    <label class="form-check-label" for="gejala2">
+                      Perut terasa penuh / kembung setelah makan
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-ringan"
+                      type="checkbox"
+                      value="mual"
+                      id="gejala3"
+                    />
+                    <label class="form-check-label" for="gejala3">
+                      Mual, kadang ingin muntah
+                    </label>
+                  </div>
+
+                  <hr />
+
+                  <p class="fw-semibold mb-2 text-danger">
+                    B. Tanda Bahaya (Segera Periksa Dokter / IGD)
+                  </p>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-berat"
+                      type="checkbox"
+                      value="muntah-darah"
+                      id="gejala4"
+                    />
+                    <label class="form-check-label" for="gejala4">
+                      Muntah darah / muntah seperti bubuk kopi
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-berat"
+                      type="checkbox"
+                      value="bab-hitam"
+                      id="gejala5"
+                    />
+                    <label class="form-check-label" for="gejala5">
+                      Bab hitam pekat seperti aspal
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input gejala-berat"
+                      type="checkbox"
+                      value="nyeri-berat"
+                      id="gejala6"
+                    />
+                    <label class="form-check-label" for="gejala6">
+                      Nyeri perut sangat berat atau tidak tertahankan
+                    </label>
+                  </div>
+
+                  <hr />
+                  <div class="mb-3">
+                    <label for="durasiKeluhan" class="form-label">
+                      Durasi keluhan (hari)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      class="form-control"
+                      id="durasiKeluhan"
+                      placeholder="Contoh: 1"
+                    />
+                    <div class="form-text">
+                      Bila keluhan tidak membaik &gt; 2–3 hari, sebaiknya
+                      periksa tenaga kesehatan.
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="btnHitungGejala"
+                    class="btn btn-primary w-100"
+                  >
+                    <i class="bi bi-activity me-2"></i>
+                    Lihat Hasil Penilaian
+                  </button>
+                </form>
+
+                <div class="mt-3">
+                  <div id="hasilCekGejala" class="result-box d-none"></div>
+                  <p class="disclaimer-text mt-2 mb-0">
+                    Hasil ini hanya gambaran edukasi dan
+                    <strong>tidak menggantikan diagnosis dokter</strong>. Bila
+                    ragu, segera konsultasikan ke tenaga kesehatan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan edukasi singkat + gambar kecil -->
+          <div class="col-lg-5">
+            <div class="card card-soft mb-3">
+              <div class="row g-0 align-items-center">
+                <div class="col-4">
+                  <img
+                    src="https://images.pexels.com/photos/5461620/pexels-photo-5461620.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Ilustrasi obat lambung"
+                    class="img-fluid rounded-start"
+                  />
+                </div>
+                <div class="col-8">
+                  <div class="card-body">
+                    <h6 class="text-uppercase text-muted mb-2">
+                      Kapan bisa swamedikasi?
+                    </h6>
+                    <p class="mb-2">
+                      Secara umum, keluhan yang
+                      <strong>ringan–sedang</strong> (tanpa muntah darah, bab
+                      hitam, atau nyeri berat) dan berlangsung singkat bisa:
+                    </p>
+                    <ul class="mb-2">
+                      <li>Perbaiki pola makan</li>
+                      <li>Istirahat cukup & kelola stres</li>
+                      <li>Gunakan obat lambung OTC sesuai aturan</li>
+                    </ul>
+                    <p class="disclaimer-text mb-0">
+                      Penggunaan obat OTC sebaiknya tidak lebih dari 2–3 hari
+                      tanpa evaluasi tenaga kesehatan.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-soft">
+              <div class="card-body">
+                <h6 class="text-uppercase text-muted mb-2">
+                  Tanda wajib ke fasilitas kesehatan
+                </h6>
+                <ul class="mb-0">
+                  <li>Muntah darah atau bab hitam</li>
+                  <li>Nyeri perut sangat berat / lemas berat</li>
+                  <li>Demam tinggi, keringat dingin, atau sesak napas</li>
+                  <li>Keluhan tidak membaik setelah 2–3 hari</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         KALKULATOR RISIKO SEDERHANA
+    ========================== -->
+    <section id="risiko-maag" class="py-5">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Kalkulator Risiko Maag Akut</h2>
+          <p class="section-subtitle">
+            Hitung secara sederhana seberapa besar pola harianmu berpotensi
+            memicu serangan maag akut.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card card-soft">
+              <div class="card-body">
+                <form id="formRisiko">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">
+                        Seberapa sering kamu telat makan utama?
+                      </label>
+                      <select class="form-select faktor-risiko" data-bobot="telat">
+                        <option value="0">Jarang / hampir tidak pernah</option>
+                        <option value="1">Kadang-kadang</option>
+                        <option value="2">Sering (&gt; 3x/minggu)</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">
+                        Konsumsi makanan pedas/gorengan dalam seminggu
+                      </label>
+                      <select class="form-select faktor-risiko" data-bobot="pedas">
+                        <option value="0">1–2 kali</option>
+                        <option value="1">3–4 kali</option>
+                        <option value="2">&gt;= 5 kali</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">
+                        Konsumsi kopi instan / sachet
+                      </label>
+                      <select class="form-select faktor-risiko" data-bobot="kopi">
+                        <option value="0">Jarang</option>
+                        <option value="1">1 gelas/hari</option>
+                        <option value="2">&gt;= 2 gelas/hari</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Pola tidur & begadang</label>
+                      <select class="form-select faktor-risiko" data-bobot="tidur">
+                        <option value="0">Tidur cukup (&gt;= 7 jam)</option>
+                        <option value="1">Sering tidur &lt; 7 jam</option>
+                        <option value="2">Sering begadang &amp; kurang tidur</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-12">
+                      <label class="form-label">Tingkat stres akhir-akhir ini</label>
+                      <select class="form-select faktor-risiko" data-bobot="stres">
+                        <option value="0">Ringan</option>
+                        <option value="1">Sedang</option>
+                        <option value="2">Berat (banyak tekanan)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="btnHitungRisiko"
+                    class="btn btn-outline-primary w-100 mt-3"
+                  >
+                    <i class="bi bi-calculator me-2"></i>
+                    Hitung Risiko
+                  </button>
+                </form>
+
+                <div class="mt-3">
+                  <div id="hasilRisiko" class="result-box d-none"></div>
+                  <p class="disclaimer-text mt-2 mb-0">
+                    Kalkulator ini hanya untuk edukasi dan bukan standar klinis.
+                    Risiko sebenarnya dipengaruhi banyak faktor lain.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ANIMASI EDUKASI 1 MENIT (Placeholder)
+    ========================== -->
+    <section id="animasi" class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="section-title">Animasi Edukasi 1 Menit</h2>
+            <p class="section-subtitle">
+              Ilustrasi singkat proses terjadinya maag akut dan langkah awal
+              yang bisa dilakukan. Bagian ini dapat diisi dengan video edukasi
+              atau motion graphic pada implementasi akhir.
+            </p>
+            <ul class="mb-3">
+              <li>Proses iritasi dinding lambung oleh asam</li>
+              <li>Peran telat makan dan stres terhadap peningkatan asam</li>
+              <li>Highlight tanda bahaya yang tidak boleh diabaikan</li>
+            </ul>
+            <p class="disclaimer-text">
+              Konten animasi sebaiknya mengacu pada referensi ilmiah yang
+              tercantum di bagian referensi.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="card card-soft edu-animation-card">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="pulse-icon">
+                  <i class="bi bi-stomach"></i>
+                </div>
+                <div>
+                  <h5 class="mb-1">Simulasi Serangan Maag Akut</h5>
+                  <p class="mb-2" style="font-size: 0.9rem">
+                    Placeholder animasi: di sini nantinya dapat di-embed video
+                    1 menit atau GIF edukatif mengenai maag akut.
+                  </p>
+                  <button class="btn btn-outline-secondary btn-sm" type="button">
+                    <i class="bi bi-play-circle me-1"></i> Lihat contoh animasi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ARTIKEL EDUKASI (LIST SINGKAT)
+    ========================== -->
+    <section id="artikel" class="py-5">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Artikel Edukasi Maag Akut</h2>
+          <p class="section-subtitle">
+            Contoh daftar artikel yang nantinya bisa dikembangkan sebagai modul
+            blog dinamis.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Artikel 1 -->
+          <div class="col-md-4">
+            <div class="card h-100 card-soft border-0" data-article-id="artikel-1">
+              <div class="card-body">
+                <img
+                  src="https://images.pexels.com/photos/6941883/pexels-photo-6941883.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Ilustrasi perut dan makanan"
+                  class="article-thumb"
+                />
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge badge-soft">Dasar Maag</span>
+                  <button
+                    class="bookmark-btn"
+                    type="button"
+                    aria-label="Bookmark artikel"
+                  >
+                    <i class="bi bi-bookmark"></i>
+                  </button>
+                </div>
+                <h5 class="article-card-title">
+                  Bedanya Maag Akut dan Maag Kronis?
+                </h5>
+                <p class="card-text">
+                  Penjelasan singkat perbedaan onset, durasi, dan pemicu maag
+                  akut dibandingkan maag kronis.
+                </p>
+                <div class="d-flex gap-2">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    Baca selengkapnya
+                  </a>
+                  <button
+                    class="btn btn-sm btn-outline-success share-wa-btn"
+                    type="button"
+                    data-title="Bedanya Maag Akut dan Maag Kronis?"
+                  >
+                    <i class="bi bi-whatsapp"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artikel 2 -->
+          <div class="col-md-4">
+            <div class="card h-100 card-soft border-0" data-article-id="artikel-2">
+              <div class="card-body">
+                <img
+                  src="https://images.pexels.com/photos/5904094/pexels-photo-5904094.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Mahasiswa belajar dengan stres"
+                  class="article-thumb"
+                />
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge badge-soft">Pemicu</span>
+                  <button
+                    class="bookmark-btn"
+                    type="button"
+                    aria-label="Bookmark artikel"
+                  >
+                    <i class="bi bi-bookmark"></i>
+                  </button>
+                </div>
+                <h5 class="article-card-title">
+                  Kenapa Maag Akut Sering Muncul Saat Stres Ujian?
+                </h5>
+                <p class="card-text">
+                  Korelasi antara stres psikologis, pola makan berantakan, dan
+                  peningkatan asam lambung.
+                </p>
+                <div class="d-flex gap-2">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    Baca selengkapnya
+                  </a>
+                  <button
+                    class="btn btn-sm btn-outline-success share-wa-btn"
+                    type="button"
+                    data-title="Kenapa Maag Akut Sering Muncul Saat Stres Ujian?"
+                  >
+                    <i class="bi bi-whatsapp"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artikel 3 -->
+          <div class="col-md-4">
+            <div class="card h-100 card-soft border-0" data-article-id="artikel-3">
+              <div class="card-body">
+                <img
+                  src="https://images.pexels.com/photos/3873177/pexels-photo-3873177.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Obat-obatan di meja"
+                  class="article-thumb"
+                />
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge badge-soft">Obat & Swamedikasi</span>
+                  <button
+                    class="bookmark-btn"
+                    type="button"
+                    aria-label="Bookmark artikel"
+                  >
+                    <i class="bi bi-bookmark"></i>
+                  </button>
+                </div>
+                <h5 class="article-card-title">
+                  Obat Apa yang Cepat Membantu Maag Akut?
+                </h5>
+                <p class="card-text">
+                  Gambaran kategori obat lambung OTC: antasida, H2 blocker, PPI
+                  dosis singkat, dan catatan keamanan singkat.
+                </p>
+                <div class="d-flex gap-2">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    Baca selengkapnya
+                  </a>
+                  <button
+                    class="btn btn-sm btn-outline-success share-wa-btn"
+                    type="button"
+                    data-title="Obat Apa yang Cepat Membantu Maag Akut?"
+                  >
+                    <i class="bi bi-whatsapp"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="#" class="btn btn-outline-secondary btn-sm">
+            Lihat semua artikel
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         K. HALAMAN REFERENSI ILMIAH
+    ========================== -->
+    <section id="referensi" class="py-5 bg-white">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Referensi Ilmiah</h2>
+          <p class="section-subtitle">
+            Daftar referensi yang menjadi dasar penyusunan materi edukasi
+            mengenai maag akut.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Jurnal</span>
+                <h5 class="card-title">Jurnal Gastritis Akut</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Artikel ilmiah terkait patofisiologi, etiologi, dan tata laksana
+                  gastritis akut dari jurnal kedokteran dalam & gastroenterologi.
+                </p>
+                <ul class="mb-2" style="font-size: 0.85rem">
+                  <li>Gastritis akut pada populasi muda</li>
+                  <li>Hubungan NSAID dan perdarahan lambung</li>
+                </ul>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Lihat daftar jurnal
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Regulasi</span>
+                <h5 class="card-title">Kemenkes & BPOM</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Pedoman resmi terkait obat bebas dan obat bebas terbatas,
+                  serta edukasi penggunaan obat lambung secara swamedikasi.
+                </p>
+                <ul class="mb-2" style="font-size: 0.85rem">
+                  <li>Pedoman penggunaan obat OTC</li>
+                  <li>Informasi keamanan sediaan antasida</li>
+                </ul>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Kunjungi situs resmi
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Farmakope</span>
+                <h5 class="card-title">Farmakope Indonesia</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Standar resmi mutu, dosis, dan sediaan obat yang digunakan di
+                  Indonesia, termasuk antasida, H2 blocker, dan PPI.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Lihat referensi farmakope
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Buku Teks</span>
+                <h5 class="card-title">Goodman & Gilman, Katzung</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Buku farmakologi klinik yang menjadi rujukan utama mekanisme
+                  kerja, dosis, dan efek samping obat-obat untuk lambung.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Rincian bab terkait maag
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">WHO & Guideline</span>
+                <h5 class="card-title">WHO / International Guidelines</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Panduan internasional yang relevan dengan tata laksana nyeri
+                  ulu hati dan gangguan lambung, bila tersedia.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Lihat guideline
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <span class="badge badge-soft mb-2">Literatur</span>
+                <h5 class="card-title">Buku & Referensi Gastroenterologi</h5>
+                <p class="card-text" style="font-size: 0.9rem">
+                  Buku teks dan literatur gastroenterologi yang membahas
+                  gastritis, ulkus peptikum, dan gangguan asam lambung.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">
+                  Lihat daftar literatur
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         N. ELEMEN KEAMANAN & LEGAL
+    ========================== -->
+    <section id="legal" class="py-5">
+      <div class="container">
+        <div class="mb-4 text-center">
+          <h2 class="section-title">Keamanan & Legal</h2>
+          <p class="section-subtitle">
+            Catatan penting terkait batasan informasi, privasi, dan keamanan
+            penggunaan obat pada situs ini.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-2">Bukan Pengganti Dokter</h5>
+                <p class="card-text">
+                  Seluruh informasi di situs ini ditujukan untuk edukasi dan
+                  tidak menggantikan konsultasi langsung dengan dokter atau
+                  tenaga kesehatan profesional.
+                </p>
+                <ul class="mb-0">
+                  <li>Keputusan medis akhir tetap pada dokter</li>
+                  <li>
+                    Disarankan konsultasi bila keluhan berat atau tidak membaik
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-2">Privasi Data Pengguna</h5>
+                <p class="card-text">
+                  Tool cek gejala dan kalkulator risiko dapat digunakan tanpa
+                  memasukkan identitas pribadi. Bila ada data yang disimpan,
+                  hanya bersifat anonim untuk keperluan edukasi & penelitian.
+                </p>
+                <ul class="mb-0">
+                  <li>Tidak meminta nama, NIK, atau identitas sensitif</li>
+                  <li>Data tidak dibagikan ke pihak ketiga untuk iklan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-2">Catatan Keamanan Obat OTC</h5>
+                <p class="card-text">
+                  Obat lambung yang dibahas merupakan obat bebas/obat bebas
+                  terbatas sesuai regulasi. Penggunaan tetap harus mengikuti
+                  aturan pakai resmi.
+                </p>
+                <ul class="mb-0">
+                  <li>Perhatikan label & brosur obat</li>
+                  <li>
+                    Konsultasikan bila memiliki riwayat alergi atau penyakit lain
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card card-soft h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-2">
+                  Batas Waktu Swamedikasi (2–3 Hari)
+                </h5>
+                <p class="card-text">
+                  Penggunaan obat OTC untuk keluhan maag akut umumnya hanya
+                  dianjurkan 2–3 hari. Bila keluhan menetap, perlu evaluasi
+                  tenaga kesehatan.
+                </p>
+                <ul class="mb-0">
+                  <li>Hindari penggunaan jangka panjang tanpa kontrol</li>
+                  <li>Segera periksa bila gejala memberat</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FOOTER (L. FOOTER WEBSITE)
+    ========================== -->
+    <footer>
+      <div class="container">
+        <div class="row g-4 mb-3">
+          <div class="col-md-4">
+            <h5 class="mb-2">Tentang Situs</h5>
+            <p class="mb-2">
+              MaagAkutEdu adalah situs edukasi yang fokus pada maag akut untuk
+              pelajar dan mahasiswa. Konten disusun untuk membantu pengambilan
+              keputusan awal yang lebih terarah.
+            </p>
+            <p class="disclaimer-text mb-0">
+              Informasi di situs ini <strong>bukan</strong> pengganti konsultasi
+              langsung dengan dokter atau tenaga kesehatan profesional.
+            </p>
+          </div>
+
+          <div class="col-md-4">
+            <h6 class="mb-2">Navigasi Cepat</h6>
+            <ul class="list-unstyled">
+              <li><a href="#hero">Beranda</a></li>
+              <li><a href="#info-maag">Info Maag Akut</a></li>
+              <li><a href="#cek-gejala">Cek Gejala</a></li>
+              <li><a href="#risiko-maag">Kalkulator Risiko</a></li>
+              <li><a href="#artikel">Artikel Edukasi</a></li>
+              <li><a href="#referensi">Referensi Ilmiah</a></li>
+              <li><a href="#legal">Keamanan & Legal</a></li>
+              <li><a href="#">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h6 class="mb-2">Kontak & Sosial Media</h6>
+            <p class="mb-1">
+              <i class="bi bi-envelope-at me-1"></i>
+              info@maagakutedu.id (contoh)
+            </p>
+            <p class="mb-2">
+              Untuk kondisi gawat darurat, segera ke IGD terdekat atau hubungi:
+              <br />
+              <strong><i class="bi bi-telephone-forward me-1"></i>112</strong>
+            </p>
+            <div class="d-flex gap-2 mb-2">
+              <a href="#"><i class="bi bi-whatsapp"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+            <p class="disclaimer-text mb-0">
+              Hak cipta © 2025 MaagAkutEdu. Seluruh konten dilindungi dan hanya
+              untuk keperluan edukasi.
+            </p>
+          </div>
+        </div>
+
+        <hr class="border-secondary" />
+        <div class="d-flex justify-content-between flex-wrap">
+          <small
+            >© 2025 MaagAkutEdu. Website edukasi maag akut untuk pelajar &
+            mahasiswa.</small
+          >
+          <small
+            ><a href="#">Kebijakan Privasi</a> ·
+            <a href="#">Syarat Penggunaan</a></small
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================
+         JS: BOOTSTRAP + LOGIC
+    ========================== -->
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // ==========================================
+      // DARK MODE TOGGLE (O: Dark mode)
+      // ==========================================
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const body = document.body;
+
+      function applyThemeFromStorage() {
+        const savedTheme = localStorage.getItem("maagTheme");
+        if (savedTheme === "dark") {
+          body.classList.add("dark-mode");
+          themeToggleBtn.innerHTML = '<i class="bi bi-sun"></i>';
+        } else {
+          body.classList.remove("dark-mode");
+          themeToggleBtn.innerHTML = '<i class="bi bi-moon-stars"></i>';
+        }
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        const isDark = body.classList.contains("dark-mode");
+        localStorage.setItem("maagTheme", isDark ? "dark" : "light");
+        applyThemeFromStorage();
+      });
+
+      applyThemeFromStorage();
+
+      // ==========================================
+      // 1. LOGIC CEK GEJALA MAAG AKUT
+      // ==========================================
+      const btnHitungGejala = document.getElementById("btnHitungGejala");
+      const hasilCekGejala = document.getElementById("hasilCekGejala");
+
+      btnHitungGejala.addEventListener("click", function () {
+        const ringan = document.querySelectorAll(
+          ".gejala-ringan:checked"
+        ).length;
+        const berat = document.querySelectorAll(
+          ".gejala-berat:checked"
+        ).length;
+        const durasi = parseInt(
+          document.getElementById("durasiKeluhan").value || "0",
+          10
+        );
+
+        let pesan = "";
+        let kelas = "result-box ";
+
+        if (berat > 0) {
+          kelas += "result-danger";
+          pesan =
+            "<strong>Tanda bahaya terdeteksi.</strong><br/>" +
+            "Segera ke IGD atau fasilitas kesehatan terdekat. Jangan menunda bila keluhan berat atau disertai muntah darah / bab hitam.";
+        } else if (ringan === 0 && berat === 0) {
+          kelas += "result-caution";
+          pesan =
+            "Kamu belum memilih gejala. Silakan centang keluhan yang kamu rasakan untuk mendapatkan gambaran awal.";
+        } else {
+          if (durasi <= 2) {
+            kelas += "result-safe";
+            pesan =
+              "<strong>Gejala tampak ringan–sedang.</strong><br/>" +
+              "Secara umum bisa dipertimbangkan:<ul>" +
+              "<li>Perbaiki pola makan (hindari pedas, asam, kopi).</li>" +
+              "<li>Istirahat cukup dan kelola stres.</li>" +
+              "<li>Obat lambung OTC sesuai aturan pakai (maksimal 2–3 hari).</li>" +
+              "</ul>" +
+              "Bila keluhan tidak membaik atau ragu, sebaiknya tetap konsultasi ke tenaga kesehatan.";
+          } else {
+            kelas += "result-caution";
+            pesan =
+              "<strong>Keluhan berlangsung beberapa hari.</strong><br/>" +
+              "Walau gejala tampak ringan–sedang, bila berlangsung lebih dari 2–3 hari sebaiknya periksa ke dokter atau fasilitas kesehatan.";
+          }
+        }
+
+        hasilCekGejala.className = kelas;
+        hasilCekGejala.innerHTML = pesan;
+        hasilCekGejala.classList.remove("d-none");
+      });
+
+      // ==========================================
+      // 2. LOGIC KALKULATOR RISIKO MAAG AKUT
+      // ==========================================
+      const btnHitungRisiko = document.getElementById("btnHitungRisiko");
+      const hasilRisiko = document.getElementById("hasilRisiko");
+
+      btnHitungRisiko.addEventListener("click", function () {
+        const faktorSelects = document.querySelectorAll(".faktor-risiko");
+        let totalSkor = 0;
+
+        faktorSelects.forEach((select) => {
+          totalSkor += parseInt(select.value || "0", 10);
+        });
+
+        let pesan = "";
+        let kelas = "result-box ";
+
+        if (totalSkor <= 2) {
+          kelas += "result-safe";
+          pesan =
+            "<strong>Risiko relatif rendah (berdasarkan isian).</strong><br/>" +
+            "Tetap jaga pola makan teratur, hindari pemicu, tidur cukup, dan kelola stres.";
+        } else if (totalSkor <= 5) {
+          kelas += "result-caution";
+          pesan =
+            "<strong>Risiko sedang.</strong><br/>" +
+            "Beberapa kebiasaan bisa memicu maag akut. Coba kurangi makanan pedas/gorengan, batasi kopi sachet, dan atur jam makan.";
+        } else {
+          kelas += "result-danger";
+          pesan =
+            "<strong>Risiko tinggi.</strong><br/>" +
+            "Pola makan dan gaya hidup saat ini cukup berisiko memicu serangan maag akut. Pertimbangkan perubahan pola makan, pengelolaan stres, dan konsultasi tenaga kesehatan.";
+        }
+
+        hasilRisiko.className = kelas;
+        hasilRisiko.innerHTML = pesan;
+        hasilRisiko.classList.remove("d-none");
+      });
+
+      // ==========================================
+      // 3. BOOKMARK ARTIKEL (O: Bookmark)
+      // ==========================================
+      const bookmarkButtons = document.querySelectorAll(".bookmark-btn");
+
+      function loadBookmarks() {
+        const saved = localStorage.getItem("maagBookmarks");
+        return saved ? JSON.parse(saved) : [];
+      }
+
+      function saveBookmarks(ids) {
+        localStorage.setItem("maagBookmarks", JSON.stringify(ids));
+      }
+
+      function syncBookmarkUI() {
+        const bookmarks = loadBookmarks();
+        bookmarkButtons.forEach((btn) => {
+          const card = btn.closest("[data-article-id]");
+          if (!card) return;
+          const id = card.getAttribute("data-article-id");
+          const icon = btn.querySelector("i");
+          if (bookmarks.includes(id)) {
+            btn.classList.add("active");
+            icon.classList.remove("bi-bookmark");
+            icon.classList.add("bi-bookmark-fill");
+          } else {
+            btn.classList.remove("active");
+            icon.classList.remove("bi-bookmark-fill");
+            icon.classList.add("bi-bookmark");
+          }
+        });
+      }
+
+      bookmarkButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest("[data-article-id]");
+          if (!card) return;
+          const id = card.getAttribute("data-article-id");
+          const bookmarks = loadBookmarks();
+          const index = bookmarks.indexOf(id);
+          if (index === -1) {
+            bookmarks.push(id);
+          } else {
+            bookmarks.splice(index, 1);
+          }
+          saveBookmarks(bookmarks);
+          syncBookmarkUI();
+        });
+      });
+
+      syncBookmarkUI();
+
+      // ==========================================
+      // 4. SHARE WHATSAPP (O: Bagikan ke WhatsApp)
+      // ==========================================
+      const shareButtons = document.querySelectorAll(".share-wa-btn");
+
+      shareButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const title = btn.getAttribute("data-title") || "Artikel Maag Akut";
+          const text =
+            title +
+            " - Baca di situs edukasi maag akut.\n" +
+            window.location.href;
+          const url = "https://wa.me/?text=" + encodeURIComponent(text);
+          window.open(url, "_blank");
+        });
+      });
+
+      // ==========================================
+      // 5. PWA SERVICE WORKER (O: Mode offline PWA - placeholder)
+      // ==========================================
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/sw.js")
+          .catch((err) => console.log("SW register failed:", err));
+      }
+    </script>
+  </body>
+</html>
